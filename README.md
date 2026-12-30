@@ -30,3 +30,38 @@ export JAVA_HOME=/path/to/jdk17
 export ANDROID_HOME=/path/to/android-sdk
 ./build.sh        # -> dist/DeskShelf.apk
 ```
+
+## How it works
+
+DeskShelf draws its own desktop inside one Android activity: desktop icons, shelf, app drawer, folders, widgets and settings are all DeskShelf views. Tapping an app launches the real installed app with freeform window bounds requested, so Android/Samsung decides the final window — some apps may still open fullscreen. Layout, pins, folders, widgets and settings are saved on the device. Nothing is uploaded.
+
+For a desktop-sized screen, run it on a scrcpy virtual display:
+
+```bash
+scrcpy --new-display=1920x1080/160 --start-app=com.divyam.deskshelf
+```
+
+## Install with ADB
+
+Download `DeskShelf-v2.7.apk` from Releases, connect the phone with USB debugging on, then:
+
+```bash
+adb devices
+adb install -r DeskShelf-v2.7.apk
+adb shell monkey -p com.divyam.deskshelf -c android.intent.category.LAUNCHER 1
+```
+
+`-r` reinstalls over an older DeskShelf and keeps your layout/settings.
+
+## Fork and build your own
+
+Fork this repository on GitHub, clone your fork, make your changes, build, and install:
+
+```bash
+git clone https://github.com/YOUR-USERNAME/deskshelf.git
+cd deskshelf
+./build.sh
+adb install -r dist/DeskShelf.apk
+```
+
+To contribute back, push to your fork and open a pull request. See CONTRIBUTING.md.
